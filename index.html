@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mundo Cell | Tienda de Celulares</title>
+
+<style>
+/* Estilos Globales y Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0a0a0a;
+    color:white;
+}
+
+/* Header y Navegación */
+header{
+    background:#000;
+    border-bottom:2px solid #d4af37;
+    padding:15px 40px;
+    position:sticky;
+    top:0;
+    z-index:1000;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo{
+    font-size:30px;
+    font-weight:bold;
+    display: flex;
+    align-items: center;
+}
+
+.logo img{
+    height:50px; /* Reducido un poco para alineación */
+    width:auto;
+    margin-right: 15px;
+}
+
+nav ul{
+    list-style:none;
+    display:flex;
+}
+
+nav ul li{
+    margin-left:25px;
+}
+
+nav ul li a{
+    text-decoration:none;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+nav ul li a:hover{
+    color:#d4af37;
+}
+
+/* Indicador de Carrito Flotante */
+#carrito{
+position:fixed;
+top:90px;
+right:20px;
+background:#d4af37;
+color:black;
+padding:10px 20px;
+border-radius:20px;
+font-weight:bold;
+z-index:1000;
+box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Hero Section */
+.hero{
+    background:linear-gradient(rgba(0,0,0,.55),rgba(0,0,0,.55)),
+    url("https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=1600");
+    background-size:cover;
+    background-position:center;
+    color:white;
+    text-align:center;
+    padding:140px 20px;
+}
+
+.hero h1{
+    font-size:55px;
+    margin-bottom:15px;
+    text-shadow:0 0 15px rgba(212,175,55,.6);
+}
+
+.hero p{
+    color:#eee;
+    margin-bottom: 25px;
+}
+
+/* Botones Generales */
+.btn{
+    background:#d4af37;
+    color:#000;
+    text-decoration:none;
+    padding:14px 30px;
+    border-radius:30px;
+    font-weight:bold;
+    transition:0.3s;
+    display: inline-block;
+}
+
+.btn:hover{
+    background:#f5d76e;
+    transform:scale(1.05);
+}
+
+/* Botón Volver Arriba */
+#btnTop{
+position:fixed;
+bottom:100px;
+left:20px;
+width:55px;
+height:55px;
+border:none;
+border-radius:50%;
+background:#d4af37;
+font-size:25px;
+cursor:pointer;
+z-index:999;
+color: black;
+font-weight: bold;
+display: flex;
+align-items: center;
+justify-content: center;
+box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+}
+
+/* Reloj */
+#reloj{
+text-align:center;
+font-size:22px;
+color:#d4af37;
+padding:15px;
+font-weight:bold;
+}
+
+/* Comparador */
+.comparador{
+text-align:center;
+padding:40px;
+background:#111;
+border:1px solid #d4af37;
+border-radius:15px;
+margin:30px auto;
+max-width:800px;
+}
+
+.comparador h2{
+margin-bottom:20px;
+}
+
+.comparador select{
+padding:12px;
+margin:10px;
+border-radius:10px;
+border:2px solid #d4af37;
+background:#000;
+color:#d4af37;
+font-size:16px;
+}
+
+.comparador button{
+padding:12px 25px;
+background:#d4af37;
+color:black;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+margin-top:15px;
+transition: 0.3s;
+}
+
+.comparador button:hover{
+background:#f5d76e;
+}
+
+#comparacion{
+margin-top:20px;
+color:white;
+font-size:18px;
+line-height: 1.6;
+}
+
+/* Secciones Generales */
+section{
+    padding:70px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+h2{
+    color:#d4af37;
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+/* Filtro de Marca */
+.contenedor-filtro{
+text-align:center;
+margin:30px 0;
+}
+
+.contenedor-filtro h3{
+color:#d4af37;
+margin-bottom:15px;
+font-size:24px;
+}
+
+#marca{
+background:#111;
+color:#d4af37;
+border:2px solid #d4af37;
+padding:15px 25px;
+font-size:18px;
+border-radius:30px;
+cursor:pointer;
+outline:none;
+transition:0.4s;
+min-width:280px;
+box-shadow:0 0 15px rgba(212,175,55,.3);
+}
+
+#marca:hover{
+background:#d4af37;
+color:black;
+transform:scale(1.05);
+box-shadow:0 0 25px rgba(212,175,55,.8);
+}
+
+#marca option{
+background:#111;
+color:#d4af37;
+}
+
+/* Servicios */
+.servicios{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:20px;
+}
+
+.servicio{
+    background: #111;
+    color: white;
+    padding: 20px;
+    border-radius: 10px;
+    border: 1px solid #d4af37;
+    text-align: center;
+    flex: 1 1 250px;
+    max-width: 350px;
+}
+
+.servicio h3{
+    color: #d4af37;
+    margin-bottom: 10px;
+}
+
+.servicio p{
+    color: #ffffff;
+    font-size: 16px;
+}
+
+/* Buscador */
+.buscador{
+    text-align:center;
+    margin-bottom:35px;
+}
+
+.buscador input{
+    width:70%;
+    max-width:500px;
+    padding:14px;
+    border-radius:30px;
+    border:2px solid #d4af37;
+    background:#111;
+    color:white;
+    font-size:16px;
+}
+
+#contadorProductos{
+text-align:center;
+color:#d4af37;
+margin-bottom:10px;
+font-size:18px;
+}
+
+/* Catálogo de Productos */
+.catalogo{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.card{
+    width:280px;
+    background:#111;
+    border:1px solid #d4af37;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 0 15px rgba(212,175,55,.3);
+    transition:0.4s;
+    display: flex;
+    flex-direction: column;
+}
+
+.card:hover{
+    transform:translateY(-10px);
+    box-shadow:0 0 25px rgba(212,175,55,.7);
+}
+
+.card img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+}
+
+.card h3{
+    color:white;
+    padding:12px;
+}
+
+.card p{
+    color:#ddd;
+    padding:0 12px 12px;
+    flex-grow: 1;
+}
+
+.precio{
+    color:#d4af37 !important;
+    font-size:24px;
+    font-weight:bold;
+    padding: 0 12px 12px !important;
+}
+
+/* Botones dentro de la Card */
+.btn-carrito{
+width:90%;
+margin:10px auto;
+padding:10px;
+background:#d4af37;
+color: black;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+display: block;
+transition: 0.3s;
+}
+
+.btn-carrito:hover{
+    background:#f5d76e;
+}
+
+.btn-favorito{
+width:90%;
+margin:0 auto 15px;
+padding:10px;
+background:#ff4d6d;
+color:white;
+border:none;
+border-radius:10px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+display: block;
+}
+
+.btn-favorito:hover{
+background:#ff1e4d;
+transform:scale(1.05);
+box-shadow:0 0 15px rgba(255,77,109,.6);
+}
+
+/* Sección Favoritos */
+#favoritos{
+    text-align: center;
+    color: #ff4d6d;
+    font-weight: bold;
+    font-size: 20px;
+    margin: 20px 0;
+}
+
+/* Calculadora */
+.calculadora{
+max-width:700px;
+margin:50px auto;
+padding:30px;
+background:#111;
+border:2px solid #d4af37;
+border-radius:15px;
+text-align:center;
+box-shadow:0 0 20px rgba(212,175,55,.3);
+}
+
+.calculadora h2{
+color:#d4af37;
+margin-bottom:20px;
+font-size:30px;
+}
+
+.calculadora input{
+width:80%;
+max-width:400px;
+padding:15px;
+border:2px solid #d4af37;
+border-radius:10px;
+background:#000;
+color:white;
+font-size:18px;
+margin-bottom:15px;
+outline:none;
+}
+
+.calculadora input:focus{
+box-shadow:0 0 15px rgba(212,175,55,.7);
+}
+
+.calculadora button{
+padding:15px 30px;
+background:#d4af37;
+color:#000;
+border:none;
+border-radius:10px;
+font-size:18px;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+}
+
+.calculadora button:hover{
+background:#f5d76e;
+transform:scale(1.05);
+}
+
+#resultadoCuota{
+margin-top:20px;
+font-size:22px;
+font-weight:bold;
+color:#d4af37;
+}
+
+/* Contacto */
+.contacto-form{
+    max-width:600px;
+    margin:auto;
+}
+
+.contacto-form input,
+.contacto-form textarea{
+    width:100%;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #d4af37;
+    border-radius:5px;
+    background: #111;
+    color: white;
+}
+
+.contacto-form button{
+    width:100%;
+    padding:12px;
+    background:#d4af37;
+    color:#000;
+    font-weight:bold;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.contacto-form button:hover{
+    background:#f5d76e;
+}
+
+/* Footer */
+footer{
+    background:#000;
+    border-top:2px solid #d4af37;
+    text-align:center;
+    padding:30px;
+}
+
+footer p{
+    color:#d4af37;
+    font-size:20px;
+    font-weight:bold;
+    text-shadow:0 0 10px rgba(212,175,55,.7);
+}
+
+/* WhatsApp Icon */
+.whatsapp{
+    position:fixed;
+    bottom:20px;
+    right:20px;
+    width:65px;
+    height:65px;
+    background:#25D366;
+    border-radius:50%;
+    text-align:center;
+    line-height:65px;
+    font-size:35px;
+    text-decoration:none;
+    color:white;
+    box-shadow:0 0 15px rgba(0,0,0,.3);
+    z-index: 1000;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+<nav>
+<div class="logo">
+    <img src="logo.png" alt=""> Mundo Cell
+</div>
+
+<ul>
+<li><a href="#inicio">Inicio</a></li>
+<li><a href="#productos">Productos</a></li>
+<li><a href="#servicios">Servicios</a></li>
+<li><a href="#contacto">Contacto</a></li>
+</ul>
+</nav>
+</header>
+
+<!-- Indicador de Carrito Flotante -->
+<div id="carrito">
+    🛒 Carrito: <span id="contadorCarrito">0</span>
+</div>
+
+<section class="hero" id="inicio">
+    <h1>Mundo Cell</h1>
+    <p>Los mejores celulares, accesorios y tecnología al mejor precio.</p>
+    <a href="#productos" class="btn">Ver Catálogo</a>
+</section>
+
+<!-- Reloj Dinámico -->
+<div id="reloj"></div>
+
+<!-- Promociones Especiales (Integrado) -->
+<section>
+    <h2>Promociones Especiales</h2>
+    <div class="servicios">
+        <div class="servicio">
+            <h3>🔥 Oferta iPhone</h3>
+            <p>Hasta 15% de descuento.</p>
+        </div>
+        <div class="servicio">
+            <h3>⚡ Samsung Week</h3>
+            <p>Accesorios gratis en tu compra.</p>
+        </div>
+        <div class="servicio">
+            <h3>🎁 Xiaomi Fest</h3>
+            <p>Envío gratuito a toda Bolivia.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Por qué elegirnos -->
+<section>
+<h2>¿Por qué elegir Mundo Cell?</h2>
+
+<div class="servicios">
+
+<div class="servicio">
+<h3>⭐ Calidad Garantizada</h3>
+<p>Productos originales y de alta calidad.</p>
+</div>
+
+<div class="servicio">
+<h3>💰 Mejores Precios</h3>
+<p>Ofertas y promociones especiales todo el año.</p>
+</div>
+
+<div class="servicio">
+<h3>🤝 Atención Personalizada</h3>
+<p>Te ayudamos a encontrar el equipo ideal.</p>
+</div>
+
+<div class="servicio">
+<h3>🚚 Envíos Nacionales</h3>
+<p>Envíos seguros a toda Bolivia.</p>
+</div>
+
+</div>
+</section>
+
+<!-- Filtro de Marca y Comparador -->
+<section>
+
+<div class="contenedor-filtro">
+<h3> Marcas Disponibles </h3>
+<select id="marca" onchange="filtrarMarca()">
+<option value="todos">📱 Todas las marcas</option>
+<option value="iphone">🍎 Apple</option>
+<option value="samsung">📱 Samsung</option>
+<option value="xiaomi">⚡ Xiaomi</option>
+<option value="motorola">🚀 Motorola</option>
+<option value="honor">⭐ Honor</option>
+<option value="realme">🔥 Realme</option>
+</select>
+</div>
+
+<div class="comparador">
+<h2>📱 Comparador de Celulares</h2>
+<select id="celular1">
+<option>Apple iPhone 15 Pro Max</option>
+<option>Samsung Galaxy S25 Ultra</option>
+<option>Xiaomi 15 Pro</option>
+</select>
+<select id="celular2">
+<option>Realme 12 Pro+</option>
+<option>Motorola Edge 60</option>
+<option>Honor Magic 7</option>
+</select>
+<br>
+<button onclick="comparar()">Comparar</button>
+<p id="comparacion"></p>
+</div>
+
+</section>
+
+<!-- Sección de Productos -->
+<section id="productos">
+
+<h2>Catálogo de Productos</h2>
+
+<div class="buscador"> 
+    <p id="contadorProductos">Mostrando 10 productos</p>
+    <input type="text" id="buscar" placeholder="Buscar producto..." onkeyup="buscarProducto()">
+</div>
+
+<h3 style="text-align:center;color:#d4af37;margin-bottom:20px;">
+ Products Más Vendidos
+</h3>
+
+<!-- Contador de Favoritos General -->
+<div id="favoritos">
+❤️ Favoritos Guardados: <span id="contadorFavoritos">0</span>
+</div>
+
+<div class="catalogo">
+
+<!-- Producto 1 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1592750475338-74b7b21085ab?w=600" alt="iPhone 15 Pro Max">
+<h3>iPhone 15 Pro Max</h3>
+<p>256 GB - Titanio Natural</p>
+<p class="precio">Bs.12900</p> 
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('iPhone 15 Pro Max', 12900)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 2 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?w=600" alt="Samsung Galaxy S25 Ultra">
+<h3>Samsung Galaxy S25 Ultra</h3>
+<p>Potencia y cámara profesional.</p>
+<p class="precio">Bs.15000</p>
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Samsung Galaxy S25 Ultra', 15000)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 3 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1512499617640-c74ae3a79d37?w=600" alt="Xiaomi 15 Pro">
+<h3>Xiaomi 15 Pro</h3>
+<p>Gran rendimiento y batería.</p>
+<p class="precio">Bs.2700</p>
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Xiaomi 15 Pro', 2700)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 4 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?w=600" alt="Redmi Note 14">
+<h3>Redmi Note 14</h3>
+<p>Excelente relación calidad-precio.</p>
+<p class="precio">Bs.1900</p>
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Redmi Note 14', 1900)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 5 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1580910051074-3eb694886505?w=600" alt="Motorola Edge 60">
+<h3>Motorola Edge 60</h3>
+<p>Pantalla OLED de alta definición.</p>
+<p class="precio">Bs.3000</p>
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Motorola Edge 60', 3000)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 6 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1605236453806-6ff36851218e?w=600" alt="Honor Magic 7">
+<h3>Honor Magic 7</h3>
+<p>Diseño elegante y potente.</p>
+<p class="precio">Bs.4000</p>
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Honor Magic 7', 4000)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 7 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600" alt="Samsung Galaxy Watch">
+<h3>Samsung Galaxy Watch</h3>
+<p>Smartwatch con monitoreo de salud.</p>
+<p class="precio">Bs.1400</p>
+<!-- Arreglado: Sintaxis del botón corregida, nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Samsung Galaxy Watch', 1400)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 8 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1505740420928-5e560c06d30e?w=600" alt="Audífonos Bluetooth">
+<h3>Audífonos Bluetooth</h3>
+<p>Sonido envolvente y batería duradera.</p>
+<p class="precio">Bs.490</p>
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Audífonos Bluetooth', 490)">
+Agregar al carrito
+</button> 
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 9 -->
+<div class="card producto">
+<img src="https://images.unsplash.com/photo-1583863788434-e58a36330cf0?w=600" alt="Cargador Rápido USB-C">
+<h3>Cargador Rápido USB-C</h3>
+<p>Carga rápida compatible con varias marcas.</p>
+<p class="precio">Bs.190</p>
+<!-- Arreglado: Pasa nombre y precio correcto -->
+<button class="btn-carrito" onclick="agregarCarrito('Cargador Rápido USB-C', 190)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+<!-- Producto 10 -->
+<div class="card producto">
+    <img src="https://fdn2.gsmarena.com/vv/bigpic/realme-12-pro-plus.jpg" alt="Realme 12 Pro+">
+    <h3>Realme 12 Pro+</h3>
+    <p>Cámara de alta calidad.</p>
+    <p class="precio">Bs.4090</p>
+    <!-- Arreglado: Pasa nombre y precio correcto -->
+    <button class="btn-carrito" onclick="agregarCarrito('Realme 12 Pro+', 4090)">
+Agregar al carrito
+</button>
+<button class="btn-favorito" onclick="favorito()">
+❤️ Favorito
+</button>
+</div>
+
+</div>
+</section>
+
+<!-- Nuestros Servicios -->
+<section id="servicios">
+
+<h2>Nuestros Servicios</h2>
+
+<div class="servicios">
+
+<div class="servicio">
+<h3>📱 Venta de Celulares</h3>
+<p>Equipos de las mejores marcas.</p>
+</div>
+
+<div class="servicio">
+<h3>🎧 Accesorios</h3>
+<p>Todo lo que necesitas para tu dispositivo.</p>
+</div>
+
+<div class="servicio">
+<h3>🚚 Envíos a Todo Bolivia</h3>
+<p>Recibe tus productos donde estés.</p>
+</div>
+
+<div class="servicio">
+<h3>🛡️ Garantía</h3>
+<p>Respaldo y confianza en cada compra.</p>
+</div>
+
+</div>
+</section>
+
+<!-- Calculadora de Cuotas -->
+<section class="calculadora">
+<h2>💳 Calculadora de Cuotas</h2>
+<input type="number" id="precioCelular" placeholder="Ingrese el precio del celular en Bs.">
+<br>
+<button onclick="calcularCuota()">Calcular Cuotas</button>
+<p id="resultadoCuota"></p>
+</section>
+
+<!-- Nuestro Equipo -->
+<section>
+<h2>Nuestro Equipo</h2>
+<div class="servicios">
+<div class="servicio">
+<h3>👩‍💼 Yadira Alarcón</h3>
+<p>Gerente General</p>
+</div>
+<div class="servicio">
+<h3>👨‍💻 Soporte Digital</h3>
+<p>Atención en línea</p>
+</div>
+<div class="servicio">
+<h3>📦 Logística</h3>
+<p>Distribución nacional</p>
+</div>
+</div>
+</section>
+
+<!-- Logros -->
+<section>
+<h2>Nuestros Logros</h2>
+<div class="servicios">
+<div class="servicio">
+<h3>5000+</h3>
+<p>Clientes satisfechos</p>
+</div>
+<div class="servicio">
+<h3>100+</h3>
+<p>Productos disponibles</p>
+</div>
+<div class="servicio">
+<h3>8 años</h3>
+<p>De experiencia</p>
+</div>
+<div class="servicio">
+<h3>Todo Bolivia</h3>
+<p>Cobertura nacional</p>
+</div>
+</div>
+</section>
+
+<!-- Preguntas Frecuentes -->
+<section>
+<h2>Preguntas Frecuentes</h2>
+<div class="servicios">
+<div class="servicio">
+<h3>¿Realizan envíos?</h3>
+<p>Sí, a toda Bolivia.</p>
+</div>
+<div class="servicio">
+<h3>¿Los productos tienen garantía?</h3>
+<p>Sí, garantía oficial.</p>
+</div>
+<div class="servicio">
+<h3>¿Aceptan pagos QR?</h3>
+<p>Sí, QR y transferencias.</p>
+</div>
+</div>
+</section>
+
+<!-- Contacto -->
+<section id="contacto">
+<h2>Contáctanos</h2>
+<form class="contacto-form" onsubmit="enviarMensaje(event)">
+<input type="text" placeholder="Nombre" required>
+<input type="email" placeholder="Correo electrónico" required>
+<textarea rows="5" placeholder="Escribe tu mensaje"></textarea>
+<button type="submit">Enviar Mensaje</button>
+</form>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div style="margin-top:15px; margin-bottom: 15px;">
+<a href="#" style="color:#d4af37;text-decoration:none;margin:10px;">Facebook</a>
+<a href="#" style="color:#d4af37;text-decoration:none;margin:10px;">Instagram</a>
+<a href="#" style="color:#d4af37;text-decoration:none;margin:10px;">TikTok</a>
+</div>
+<p>© 2026 Mundo Cell | Venta de celulares y accesorios tecnológicos.</p>
+</footer>
+
+<!-- Elementos Flotantes Fijos -->
+<a href="https://wa.me/59170137398" target="_blank" class="whatsapp">
+💬
+</a>
+
+<button id="btnTop" onclick="subir()">
+↑
+</button>
+
+<script>
+// --- FUNCIONES ARREGLADAS Y MEJORADAS ---
+
+// 1. Carrito de Compras (Arreglado para calcular correctamente)
+let cantidadCarrito = 0;
+let totalCarrito = 0;
+
+function agregarCarrito(nombre, precio){
+    cantidadCarrito++;
+    totalCarrito += precio;
+
+    // Actualiza el contador flotante
+    document.getElementById("contadorCarrito").textContent = cantidadCarrito;
+
+    // Alerta mostrando nombre y total calculado actual
+    alert(
+        nombre + " agregado correctamente.\n" +
+        "Productos en carrito: " + cantidadCarrito + "\n" +
+        "Total actual: Bs." + totalCarrito
+    );
+}
+
+// 2. Favoritos (Arreglado contador general)
+let favoritos = 0;
+
+function favorito(){
+    favoritos++;
+    document.getElementById("contadorFavoritos").textContent = favoritos;
+    alert("Producto guardado en tus favoritos ❤️");
+}
+
+// 3. Calculadora de Cuotas (Funcional)
+function calcularCuota(){
+    let precio = document.getElementById("precioCelular").value;
+
+    if (precio > 0) {
+        let cuota = precio / 12;
+        document.getElementById("resultadoCuota").innerHTML =
+        "Fináncialo en 12 cuotas de Bs. " + cuota.toFixed(2);
+    } else {
+        document.getElementById("resultadoCuota").innerHTML =
+        "Por favor ingrese un precio válido.";
+    }
+}
+
+// 4. Recomendación de Producto (ELIMINADA como se solicitó)
+
+// --- OTRAS FUNCIONES ---
+
+// Comparador
+function comparar(){
+    let c1 = document.getElementById("celular1").value;
+    let c2 = document.getElementById("celular2").value;
+
+    document.getElementById("comparacion").innerHTML =
+    `
+    <b>${c1}</b><br>
+    vs<br>
+    <b>${c2}</b><br><br>
+    Comparación generada. Visita nuestra tienda para ver especificaciones detalladas.
+    `;
+}
+
+// Filtro de Marca
+function filtrarMarca(){
+    let marca = document.getElementById("marca").value.toLowerCase();
+    let productos = document.querySelectorAll(".producto");
+
+    productos.forEach(producto=>{
+        let nombre = producto.querySelector("h3").textContent.toLowerCase();
+
+        if(marca === "todos"){
+            producto.style.display = "flex"; // Usar flex para mantener diseño de card
+        } else if(nombre.includes(marca)){
+            producto.style.display = "flex";
+        } else{
+            producto.style.display = "none";
+        }
+    });
+}
+
+// Buscador de Producto
+function buscarProducto(){
+    let input = document.getElementById("buscar").value.toLowerCase();
+    let productos = document.querySelectorAll(".producto");
+    let visibles = 0;
+
+    productos.forEach(producto=>{
+        let nombre = producto.querySelector("h3").textContent.toLowerCase();
+        let descripcion = producto.querySelector("p").textContent.toLowerCase();
+
+        if(nombre.includes(input) || descripcion.includes(input)){
+            producto.style.display="flex";
+            visibles++;
+        }else{
+            producto.style.display="none";
+        }
+    });
+
+    document.getElementById("contadorProductos").innerHTML =
+    "Mostrando " + visibles + " productos";
+}
+
+// Formulario de Contacto
+function enviarMensaje(event){
+    event.preventDefault();
+    alert("¡Gracias por contactarte con Mundo Cell! Te responderemos pronto.");
+    event.target.reset(); // Limpia el formulario
+}
+
+// Volver Arriba
+function subir(){
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
+}
+
+// Reloj Dinámico
+setInterval(()=>{
+    let fecha = new Date();
+    document.getElementById("reloj").innerHTML =
+    "🕒 " + fecha.toLocaleTimeString();
+},1000);
+</script>
+
+</body>
+</html>
